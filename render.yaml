@@ -40,7 +40,9 @@ services:
     name: student-review-frontend
     runtime: node
     plan: free
-    buildCommand: npm install && NODE_OPTIONS=--max-old-space-size=512 npm run build
+    # --include=dev is required: NODE_ENV=production makes npm skip
+    # devDependencies, but the build needs tailwindcss/@tailwindcss/postcss.
+    buildCommand: npm install --include=dev && NODE_OPTIONS=--max-old-space-size=512 npm run build
     startCommand: npm run start -- -p $PORT
     healthCheckPath: /login
     envVars:
