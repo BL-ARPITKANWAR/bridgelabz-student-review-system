@@ -12,8 +12,15 @@ import type { CurrentUser, Student, StudentReview } from "./types";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
+const PRODUCTION_BACKEND_URL = "https://student-review-api.onrender.com";
+
 export function backendBaseUrl(): string {
-  return (process.env.BACKEND_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
+  // Explicit env always wins (Vercel/Render/local override). In production
+  // builds without the env var, fall back to the deployed Render backend so
+  // a missing dashboard setting can never silently point at localhost.
+  const configured = process.env.BACKEND_URL?.trim();
+  const url = configured || (process.env.NODE_ENV === "production" ? PRODUCTION_BACKEND_URL : "http://127.0.0.1:8000");
+  return url.replace(/\/+$/, "");
 }
 
 async function serverFetch<T>(

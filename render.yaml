@@ -35,6 +35,20 @@ services:
       - key: FRONTEND_ORIGIN
         sync: false
 
+  # Frontend (Next.js) — deployed from the repository root.
+  - type: web
+    name: student-review-frontend
+    runtime: node
+    plan: free
+    buildCommand: npm install && NODE_OPTIONS=--max-old-space-size=512 npm run build
+    startCommand: npm run start -- -p $PORT
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BACKEND_URL
+        value: https://student-review-api.onrender.com
+
 databases:
   - name: student-review-db
     databaseName: student_review

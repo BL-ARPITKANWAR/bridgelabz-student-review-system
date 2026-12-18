@@ -32,8 +32,13 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
   let student;
   let reviews;
   try {
-    student = await getStudent(token, studentId);
-    reviews = await getReviewsByStudent(token, studentId);
+    // Independent calls — fetching in parallel saves a full backend
+    // round-trip (noticeable on the Render free tier). A missing student
+    // 404s from both endpoints, so the notFound handling is unchanged.
+    [student, reviews] = await Promise.all([
+      getStudent(token, studentId),
+      getReviewsByStudent(token, studentId),
+    ]);
   } catch (error) {
     if (error instanceof ApiError && error.isNotFound) notFound();
     if (isBackendUnavailable(error)) {
