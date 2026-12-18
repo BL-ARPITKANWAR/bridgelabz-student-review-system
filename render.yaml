@@ -1,0 +1,44 @@
+# Render Blueprint — Student Review System API (production backend in ./backend)
+# Usage: push this repository to GitHub, then in Render choose
+#        New > Blueprint and select the repo. See DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: student-review-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: DATABASE_URL
+        fromDatabase:
+          name: student-review-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      # Set these before first deploy (then remove the password after first login):
+      - key: INITIAL_ADMIN_NAME
+        sync: false
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: INITIAL_ADMIN_ROLE
+        value: MAIN_MENTOR
+      # Optional: browser origin allowed for direct API calls (Swagger UI).
+      # The Next.js frontend proxies server-side and does not need this.
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+databases:
+  - name: student-review-db
+    databaseName: student_review
+    user: student_review
+    # NOTE: Render *free* PostgreSQL expires after 30 days. Upgrade this
+    # database to a paid plan (e.g. starter) for real production retention.
+    plan: free
