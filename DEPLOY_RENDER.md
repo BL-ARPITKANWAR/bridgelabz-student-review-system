@@ -11,7 +11,10 @@
 | Database | `student-review-db` — PostgreSQL 18, Available |
 | Admin user | `arpit.kanwar@quarkifi.com` (MAIN_MENTOR) — created via `INITIAL_ADMIN_*` bootstrap; **password env var removed after first deploy** (credentials kept locally in `.env.deploy.local`, git-ignored) |
 | Frontend integration | Local `.env.local` now sets `BACKEND_URL=https://student-review-api.onrender.com`; verified end-to-end (login → dashboard → student consolidated analysis) |
-| Test data | Two verification students (`Deploy-Check` batch) created during smoke tests and deactivated; safe to ignore/delete |
+| Test data | Verification students created during smoke tests were **permanently deleted** via the backend (`DELETE /api/v1/students/{id}`, cascades reviews). Live DB contains no test students/reviews and only the admin user |
+| Frontend URL | **https://student-review-frontend.onrender.com** (Next.js web service `student-review-frontend`, Blueprint-managed, commit `5d75a47`+) |
+| Frontend build note | Render builds with `NODE_ENV=production`, so the build command uses `npm install --include=dev` (Tailwind/PostCSS are devDependencies) |
+| Load test (2026-12-18) | 370 requests against live backend + frontend, 0 errors (up to 40 concurrent); p95 ≈ 1.2–2.5s on the free tier |
 
 Verified live: form login, `/auth/me`, unauthenticated students → 401,
 student create, mentor review create via clean `/api/v1/reviews`, and the
