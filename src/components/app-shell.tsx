@@ -25,8 +25,8 @@ function isActive(pathname: string, href: string): boolean {
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/dashboard" className="flex items-center gap-3" aria-label="BridgeLabz Student Review System — dashboard">
-      <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-1.5 py-1 shadow-sm">
-        <BrandLogo className="h-full w-full" />
+      <span className="flex shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm">
+        <BrandLogo className="h-8 w-auto" />
       </span>
       {!compact ? (
         <span className="leading-tight">

@@ -13,8 +13,8 @@ export function AuthLayout({ children, panelBody }: { children: ReactNode; panel
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-800/60" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-amber-500/20" aria-hidden="true" />
         <div className="relative flex items-center gap-3">
-          <span className="inline-flex h-14 items-center rounded-xl bg-white px-3 py-1.5 shadow-sm">
-            <BrandLogo className="h-full w-auto" />
+          <span className="inline-flex items-center rounded-xl bg-white px-3 py-2 shadow-sm">
+            <BrandLogo className="h-10 w-auto" />
           </span>
           <span>
             <span className="block text-lg font-bold leading-tight">BridgeLabz</span>
@@ -31,8 +31,8 @@ export function AuthLayout({ children, panelBody }: { children: ReactNode; panel
       <section className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 xl:hidden">
-            <span className="inline-flex h-12 items-center rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-              <BrandLogo className="h-full w-auto" />
+            <span className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+              <BrandLogo className="h-9 w-auto" />
             </span>
             <span>
               <span className="block font-bold leading-tight text-slate-900">BridgeLabz</span>
