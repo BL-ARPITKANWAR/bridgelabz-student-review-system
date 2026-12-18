@@ -1,5 +1,22 @@
 # Deploying the backend on Render + integrating the frontend
 
+## ✅ Live deployment (done 2026-12-18)
+
+| Item | Value |
+| --- | --- |
+| Backend URL | **https://student-review-api.onrender.com** |
+| Health | `/health` → `{"status":"UP"}`, `/health/db` → successful (PostgreSQL connected) |
+| GitHub repo | `BL-ARPITKANWAR/bridgelabz-student-review-system` (branch `main`) |
+| Render service | `student-review-api` (`srv-dcie1qdbedkc73eii81g`), Blueprint `student-review-system` |
+| Database | `student-review-db` — PostgreSQL 18, Available |
+| Admin user | `arpit.kanwar@quarkifi.com` (MAIN_MENTOR) — created via `INITIAL_ADMIN_*` bootstrap; **password env var removed after first deploy** (credentials kept locally in `.env.deploy.local`, git-ignored) |
+| Frontend integration | Local `.env.local` now sets `BACKEND_URL=https://student-review-api.onrender.com`; verified end-to-end (login → dashboard → student consolidated analysis) |
+| Test data | Two verification students (`Deploy-Check` batch) created during smoke tests and deactivated; safe to ignore/delete |
+
+Verified live: form login, `/auth/me`, unauthenticated students → 401,
+student create, mentor review create via clean `/api/v1/reviews`, and the
+full Next.js frontend against this backend.
+
 The production backend lives in [`backend/`](./backend) (FastAPI + PostgreSQL).
 It already includes the production fixes: clean `/api/v1/reviews` path,
 authenticated student routes, CORS from `FRONTEND_ORIGIN`, `DATABASE_URL`
