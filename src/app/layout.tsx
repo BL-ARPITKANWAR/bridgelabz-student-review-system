@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   },
   description: "Internal BridgeLabz tool for student reviews, ratings and mentor feedback.",
   robots: { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/bridgelabz-logo.avif", type: "image/avif" },
+      { url: "/bridgelabz-logo.png", type: "image/png" },
+    ],
+    shortcut: "/bridgelabz-logo.png",
+  },
 };
 
 export default function RootLayout({

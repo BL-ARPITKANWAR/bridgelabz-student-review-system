@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { authApi } from "@/lib/client-api";
@@ -79,10 +80,17 @@ function LoginFormInner() {
           </Alert>
         </div>
       ) : null}
+      {reason === "account-created" ? (
+        <div className="mb-5">
+          <Alert kind="success" title="Account created">
+            Your BridgeLabz account is ready. Please sign in to continue.
+          </Alert>
+        </div>
+      ) : null}
 
       <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
       <p className="mt-1.5 text-sm text-slate-500">
-        Use the BridgeLabz mentor account provisioned for you by your administrator.
+        Sign in with your BridgeLabz reviewer account.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -163,10 +171,16 @@ function LoginFormInner() {
         </button>
       </form>
 
-      <p className="mt-6 rounded-lg bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200">
-        <span className="font-semibold text-slate-700">No account yet?</span> BridgeLabz accounts are created by
-        an administrator for Main Mentors, Sub Mentors and PH reviewers. Contact your BridgeLabz coordinator if
-        you cannot sign in.
+      <p className="mt-6 text-center text-sm text-slate-500">
+        No account yet?{" "}
+        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"} className="font-semibold text-blue-700 hover:underline">
+          Create your account
+        </Link>
+      </p>
+      <p className="mt-4 rounded-lg bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500 ring-1 ring-slate-200">
+        Choose the role matching your BridgeLabz designation when you sign up — Main Mentors and Sub Mentors can
+        rate students; PH and other employees submit comments. If you cannot sign in, contact your BridgeLabz
+        coordinator.
       </p>
     </div>
   );

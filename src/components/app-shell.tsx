@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardList, GraduationCap, LayoutDashboard, Menu, Star, UserRound, X } from "lucide-react";
+import { GraduationCap, LayoutDashboard, Menu, Star, UserRound, X } from "lucide-react";
+import { BrandLogo } from "./brand-logo";
 import { Avatar, RoleBadge } from "./ui";
 import { LogoutButton } from "./logout-button";
 import { cn } from "@/lib/cn";
@@ -24,8 +25,8 @@ function isActive(pathname: string, href: string): boolean {
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/dashboard" className="flex items-center gap-3" aria-label="BridgeLabz Student Review System — dashboard">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-800 text-white shadow-sm">
-        <ClipboardList className="h-5 w-5" aria-hidden="true" />
+      <span className="flex h-11 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-1.5 py-1 shadow-sm">
+        <BrandLogo className="h-full w-full" />
       </span>
       {!compact ? (
         <span className="leading-tight">

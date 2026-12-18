@@ -15,6 +15,13 @@ export interface TokenResponse {
   token_type: string;
 }
 
+export interface SignupPayload {
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+}
+
 export interface Student {
   id: number;
   name: string;

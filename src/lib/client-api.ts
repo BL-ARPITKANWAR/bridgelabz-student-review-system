@@ -76,6 +76,11 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify({ email, password }),
     }),
+  signup: (payload: { name: string; email: string; password: string; role: string }) =>
+    clientFetch<{ user: CurrentUser | null; accountCreated: boolean }>("/api/auth/signup", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   logout: () =>
     clientFetch<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   me: () => clientFetch<CurrentUser>("/api/auth/me"),

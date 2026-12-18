@@ -135,6 +135,22 @@ export default async function ProfilePage() {
               administrator to restart the Student Review System API service, then reload this page.
             </p>
           </Card>
+
+          <Card className="p-6">
+            <h2 className="text-base font-semibold text-slate-900">Application user guide</h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-500">
+              Step-by-step instructions for every portal — sign-up, students, reviews, ratings, roles and
+              troubleshooting.
+            </p>
+            <a
+              href="https://github.com/BL-ARPITKANWAR/bridgelabz-student-review-system/blob/main/USER_GUIDE.md"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+            >
+              Open the user guide
+            </a>
+          </Card>
         </div>
       </div>
     </>
