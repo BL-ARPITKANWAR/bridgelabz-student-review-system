@@ -84,6 +84,18 @@ def update_student(
     )
 
 
+@router.delete(
+    "/{student_id}",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+def delete_student(
+    student_id: int,
+    db: Session = Depends(get_db)
+):
+    StudentService.delete_student(db, student_id)
+    return None
+
+
 @router.patch(
     "/{student_id}/status",
     response_model=StudentResponse

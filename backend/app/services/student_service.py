@@ -72,6 +72,24 @@ class StudentService:
         return StudentRepository.update(db, student, data)
 
     @staticmethod
+    def delete_student(db: Session, student_id: int):
+        """Permanently remove a student and all of their reviews."""
+        student = StudentService.get_student(db, student_id)
+
+        from app.models.student_review import StudentReview
+
+        reviews = (
+            db.query(StudentReview)
+            .filter(StudentReview.student_id == student_id)
+            .all()
+        )
+        for review in reviews:
+            db.delete(review)
+        db.flush()
+
+        return StudentRepository.delete(db, student)
+
+    @staticmethod
     def update_student_status(
         db: Session,
         student_id: int,
